@@ -120,9 +120,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
@@ -130,8 +132,12 @@
 
 
 @layer utilities {
-  .container{
+  .container {
     @apply mx-auto px-4
+  }
+
+  .productIconBtnStyle {
+    @apply bg-white w-8 h-8 rounded-full cursor-pointer flex items-center justify-center transition shadow-sm text-gray-600
   }
 }
 
@@ -140,11 +146,11 @@
   height: .75rem;
   background-color: white !important;
   opacity: 0.5;
-  transition: all 0.3s ease; 
+  transition: all 0.3s ease;
 }
 
 .swiper .swiper-pagination-bullet-active {
-  width: 1.875rem; 
+  width: 1.875rem;
   border-radius: .75rem;
   opacity: 1;
   background-color: white !important;
