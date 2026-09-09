@@ -2,9 +2,14 @@
 import { addToCart } from "@/actions/cart.actions";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/context/CartContext";
+import { ComponentProps } from "react";
 import { toast } from "sonner";
 
-export default function AddToCartButton({productId , ...props}) {
+interface AddToCartBtnProps extends ComponentProps<typeof Button>{
+  productId : string
+}
+
+export default function AddToCartButton({productId , ...props}: AddToCartBtnProps) {
 
   const {updateNumOfCartItems} = useCart();
 
