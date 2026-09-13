@@ -1,12 +1,11 @@
 import ProductIconButton from "@/components/home/Products/ProductIconButton/ProductIconButton";
 import Image from "next/image";
 import Link from "next/link";
-import fullStar from '@/assets/images/Star-filled.svg'
-import emptyStar from '@/assets/images/empty-star.svg'
-import halfStar from '@/assets/images/half-star.svg'
+
 import { Product } from "@/interfaces/products.interface";
 import { FaPlus } from "react-icons/fa6";
 import AddToCartButton from "../AddToCartButton/AddToCartButton";
+import ProductRating from "../ProductRating/ProductRating";
 
 
 interface ProductCardProps {
@@ -42,34 +41,12 @@ export default function ProductCard({product}: ProductCardProps) {
                 <h3 className="text-[16px] font-medium text-[#364153] line-clamp-2 mb-1.5" title={product.title}>
                     <Link href={`products/${product._id}`}>{product.title}</Link>
                 </h3>
-                <div className="flex gap-2 mb-3.5">
-                   <div className="flex gap-0.5">
-                    {
-                      [1, 2, 3, 4, 5].map((starNumber)=> {
-                        let starImage = emptyStar
-                        if (product.ratingsAverage >= starNumber) {
-                          starImage = fullStar;
-                        }else if(product.ratingsAverage >= starNumber - 0.5){
-                          starImage = halfStar;
-                        }
-                        return (<Image key={starNumber} src={starImage} alt="star" width={16} height={16} className="w-auto h-auto"/>)
-                      }
-                    )
-                    }
-                   </div>
-                   <div className="text-[12px] text-[#6A7282]">
-                    <span className="me-1">{product.ratingsAverage}</span>
-                    <span>({product.ratingsQuantity})</span>
-                   </div>
-                </div>
+                <ProductRating product={product} isProductDetails={false}/>
                 <div className="flex justify-between">
                     <div className="flex gap-1">
                       <span className={`${product.priceAfterDiscount ? "text-[#16A34A]" : "text-[#1E2939]"} font-bold text-[18px]`}>{product.priceAfterDiscount ? product.priceAfterDiscount : product.price} EGP</span>
                       {product.priceAfterDiscount &&<span className="text-[14px] text-[#6A7282] font-medium line-through">{product.price} EGP</span>}
                     </div>
-                    {/* <Button className="w-10 h-10 rounded-full bg-[#16A34A] cursor-pointer">
-                      <FaPlus />
-                    </Button> */}
                     <AddToCartButton productId={product._id} className="w-10 h-10 rounded-full bg-[#16A34A] cursor-pointer" >
                       <FaPlus />
                     </AddToCartButton>

@@ -16,54 +16,68 @@ interface ProductSliderProps {
 export default function ProductSlider({ images }: ProductSliderProps) {
   const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | null>(null);
 
+  if (!images || images.length === 0) return null;
+
   return (
     <>
       <Swiper
         className="mb-3"
         spaceBetween={10}
-        thumbs={{ swiper: thumbsSwiper }}
+        thumbs={{ swiper: thumbsSwiper && !thumbsSwiper.destroyed ? thumbsSwiper : null }}
         modules={[FreeMode, Thumbs]}
+        onSlideChange={(swiper) => {
+          if (thumbsSwiper && !thumbsSwiper.destroyed) {
+            thumbsSwiper.slideTo(swiper.activeIndex);
+          }
+        }}
       >
         {images.map((src, idx) => (
           <SwiperSlide key={src}>
-            <Image
-              src={src}
-              alt={`${src}-${idx}`}
-              width={180}
-              height={190}
-              className="mx-auto w-full object-cover"
+           <div className="relative w-full aspect-square md:h-95"> 
+               <Image
+                  src={src}
+                  alt={`${src}-${idx}`}
+                  fill
+                  priority={idx === 0}
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 400px"
             />
+           </div>
           </SwiperSlide>
         ))}
       </Swiper>
       <Swiper
         onSwiper={setThumbsSwiper}
         spaceBetween={10}
-        slidesPerView={4}
-        freeMode={true}
-        watchSlidesProgress={true}
+        freeMode={false}
         modules={[FreeMode, Thumbs]}
+        slideToClickedSlide={true}
+        watchSlidesProgress={true}
+        className="[&_.swiper-slide-thumb-active>div]:border-[#6A7282] [&_.swiper-slide-thumb-active>div]:border-4 cursor-pointer"
         breakpoints={{
-          640: {
+          0: {
             slidesPerView: 4,
           },
           768: {
             slidesPerView: 2,
           },
           1024: {
-            slidesPerView: 3,
+            slidesPerView: 3.5,
           },
         }}
       >
         {images.map((src, idx) => (
           <SwiperSlide key={src}>
-            <Image
-              src={src}
-              alt={`${src}-${idx}`}
-              width={180}
-              height={190}
-              className="mx-auto object-cover"
+            <div className="relative w-full overflow-hidden transition-all">
+              <Image
+                src={src}
+                alt={`${src}-${idx}`}
+                width={180}
+                height={190}
+                className="mx-auto object-cover"
+                sizes="(max-width: 768px) 25vw, 120px"
             />
+            </div>
           </SwiperSlide>
         ))}
       </Swiper>

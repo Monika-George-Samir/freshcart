@@ -31,7 +31,7 @@ export default function RegisterPage() {
   async function onRegisterSubmit(formValues: RegisterPayloadType) {
   console.log(formValues);
     const res = await registerHandler(formValues)
-    console.log(res);
+    // console.log(res);
 
   if (res.ok) {
     toast.success("Account has been created");

@@ -13,8 +13,8 @@ export const defaultValues = {
 export const registerSchema = z.object({
   name:z.string().nonempty().min(3).max(15),
   email: z.email({error:"Invalid Email"}),
-  password: z.string().nonempty({error:"Password is required"}),
-  rePassword: z.string().nonempty({error:"Password is required"}),
+  password: z.string().nonempty({error:"Password is required"}).regex(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$ %^&*-]).{8,}$/, "Invalid Password"),
+  rePassword: z.string().nonempty({error:"Password is required"}).regex(/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$ %^&*-]).{8,}$/, "Invalid Password"),
   phone:z.string().regex(/^(002)?01[0125][0-9]{8}$/)
 }).refine((data)=> {
   if(data.password === data.rePassword){

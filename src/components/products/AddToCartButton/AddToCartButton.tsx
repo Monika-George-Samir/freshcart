@@ -21,7 +21,8 @@ export default function AddToCartButton({productId , ...props}: AddToCartBtnProp
           toast.success(res.message)
           updateNumOfCartItems(res.numOfCartItems)
         }else{
-          toast.error(res.error.message)
+          // toast.error(res.error.message)
+          toast.error("You are not logged in. Please login to get access")
         }
     }
   return (
