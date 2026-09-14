@@ -8,7 +8,7 @@ import { FaBoxOpen } from "react-icons/fa6";
 export default async function CartPage() {
   const cartDetails: CartResponse = await getUserCart();
   console.log(cartDetails);
-  const products = cartDetails?.data?.products;
+  const products = cartDetails?.data?.products || [];
 
   return (
     <section className="mx-4">
